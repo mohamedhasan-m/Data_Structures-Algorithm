@@ -274,3 +274,112 @@ public:
 };
 ```
 ---
+## Power of Two (Leetcode. 231): 
+
+<P>
+  Difficulty: Easy 
+
+  Given an integer n, return true if it is a power of two. Otherwise, return false.
+
+An integer n is a power of two, if there exists an integer x such that n == 2x.
+
+ 
+
+Example 1:
+
+Input: n = 1
+Output: true
+Explanation: 20 = 1
+Example 2:
+
+Input: n = 16
+Output: true
+Explanation: 24 = 16
+Example 3:
+
+Input: n = 3
+Output: false
+ 
+
+Constraints:
+
+-231 <= n <= 231 - 1
+ 
+
+Follow up: Could you solve it without loops/recursion?
+</P>
+
+### Solution: 
+
+```
+class Solution {
+public:
+    bool isPowerOfTwo(int n) {
+        if (n > 0 && (n & (n - 1)) == 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+};
+```
+
+```
+class Solution {
+public:
+    bool isPowerOfTwo(int n) {
+        return n > 0 && (n & (n - 1)) == 0;
+    }
+};
+```
+---
+## Count Set Bits (Geeks For Geeks): 
+
+<P>
+  Difficulty: Easy 
+
+  Given a positive integer n. Return the count of set bits in its binary equivalent.
+
+Examples:
+
+Input: n = 6
+Output: 2
+Explanation: 
+<img width="241" height="204" alt="image" src="https://github.com/user-attachments/assets/71833984-cda0-4bf8-ac7a-267aea81a08a" />
+
+Binary representation is '110', so the count of the set bit is 2.
+Input: n = 8
+Output: 1
+Explanation: 
+<img width="299" height="204" alt="image" src="https://github.com/user-attachments/assets/c602bbec-b2bc-4fd6-ad4e-56ce518d33bb" />
+
+Binary representation is '1000', so the count of the set bit is 1.
+Input: n = 3
+Output: 2
+Explanation:
+<img width="198" height="204" alt="image" src="https://github.com/user-attachments/assets/730b2a34-9bf0-4026-93f7-fa0f85a5409b" />
+
+Binary representation is '11', so the count of the set bit is 2.
+Constraints:
+
+1 ≤ n ≤ 109
+</P>
+
+### Solution: 
+
+```
+class Solution {
+  public:
+    int setBits(int n) {
+        // Code here
+        int cnt = 0;
+        while(n != 0){
+            n = n & (n-1);
+            cnt++;
+        }
+        return cnt;
+    }
+};
+```
+---
