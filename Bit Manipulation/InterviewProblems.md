@@ -274,4 +274,110 @@ public:
 };
 ```
 ---
+## Xor of Number Range (Geeks For Geeks): 
 
+<P>
+  Difficulty: Medium 
+
+  Given two integers l and r, find the bitwise XOR of all integers in the range [l, r] (both inclusive).
+
+Examples:
+
+Input: l = 4, r = 8 
+Output: 8 
+Explanation: The XOR of all integers from 4 to 8 is (4 xor 5 xor 6 xor 7 xor 8) = 8.
+Input: l = 2, r = 4
+Output: 5
+Explanation: The XOR of all integers from 2 to 4 is (2 xor 3 xor 4) = 5.
+Input: l = 5, r = 9
+Output: 5
+Explanation: The XOR of all integers from 5 to 9 is (5 xor 6 xor 7 xor 8 xor 9) = 5.
+Constraints:
+
+1 ≤ l ≤ r ≤ 109
+</P>
+
+### Solution: 
+
+```
+class Solution {
+  public:
+  int xorfind(int n){
+    if(n%4==1) return 1;
+    if(n%4==2) return n+1;
+    if(n%4==3) return 0;
+    if(n%4==0) return n;
+  }
+  int findXOR(int l, int r) {
+    return xorfind(l-1) ^xorfind(r);
+  }
+};
+```
+---
+## Divide Two Integers (29. Leetcode): 
+
+<p>
+  Difficulty: medium 
+
+  Given two integers dividend and divisor, divide two integers without using multiplication, division, and mod operator.
+
+The integer division should truncate toward zero, which means losing its fractional part. For example, 8.345 would be truncated to 8, and -2.7335 would be truncated to -2.
+
+Return the quotient after dividing dividend by divisor.
+
+Note: Assume we are dealing with an environment that could only store integers within the 32-bit signed integer range: [−231, 231 − 1]. For this problem, if the quotient is strictly greater than 231 - 1, then return 231 - 1, and if the quotient is strictly less than -231, then return -231.
+
+ 
+
+Example 1:
+
+Input: dividend = 10, divisor = 3
+Output: 3
+Explanation: 10/3 = 3.33333.. which is truncated to 3.
+Example 2:
+
+Input: dividend = 7, divisor = -3
+Output: -2
+Explanation: 7/-3 = -2.33333.. which is truncated to -2.
+ 
+
+Constraints:
+
+-231 <= dividend, divisor <= 231 - 1
+divisor != 0
+</p>
+
+### Solution: 
+
+```
+#include <climits>
+using namespace std;
+
+class Solution {
+public:
+    int divide(int dividend, int divisor) {
+        if (dividend == INT_MIN && divisor == -1) return INT_MAX;
+        if (dividend == INT_MIN && divisor == 1) return INT_MIN;
+
+        bool negative = (dividend < 0) ^ (divisor < 0);
+
+        long long absDividend = abs((long long)dividend);
+        long long absDivisor = abs((long long)divisor);
+
+        int quotient = 0;
+
+        while (absDividend >= absDivisor) {
+            long long tempDivisor = absDivisor, multiple = 1;
+            while (absDividend >= (tempDivisor << 1)) {
+                tempDivisor <<= 1;
+                multiple <<= 1;
+            }
+            absDividend -= tempDivisor;
+            quotient += multiple;
+        }
+
+        return negative ? -quotient : quotient;
+    }
+};
+```
+---
